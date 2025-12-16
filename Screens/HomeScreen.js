@@ -10,11 +10,7 @@ export default function HomeScreen({ navigation }) {
     const { notes, loading, error } = useSelector((state) => state.notes);
 
     useEffect(() => {
-
         dispatch(fetchNotes());
-
-
-
     }, [notes.length]);
 
     return (
@@ -49,7 +45,7 @@ export default function HomeScreen({ navigation }) {
                 )}
             />
             <TouchableOpacity style={styles.buttonAddNote} onPress={() => {
-                navigation.navigate('Detail', { title: '', content: '' });
+                navigation.navigate('Detail');
             }}>
                 <Text style={styles.textAddNote}>+</Text>
             </TouchableOpacity>
@@ -63,7 +59,6 @@ const styles = StyleSheet.create({
     },
     column: {
         flexDirection: 'column',
-
     },
     itemNote: {
         flexDirection: 'row',

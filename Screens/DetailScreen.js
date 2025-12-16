@@ -5,13 +5,13 @@ import { addNote, fetchNotes, updateNote } from "../slice/NoteSlice";
 import Toast from "react-native-toast-message";
 
 export default function DetailScreen({ route, navigation }) {
-    const [newTitle, setNewTitle] = useState(title);
-    const [newContent, setNewContent] = useState(content);
+    const [newTitle, setNewTitle] = useState("");
+    const [newContent, setNewContent] = useState("");
 
     const dispatch = useDispatch();
     const { error } = useSelector((state) => state.notes)
-    const handleInsert = (id, note) => {
-        if (!error || newTitle.length == 0 || newContent.length == 0) {
+    const handleInsert = (note) => {
+        if (error || newTitle.length == 0 || newContent.length == 0) {
             Toast.show({
                 type: "error",
                 text1: "thêm thất bại"
@@ -66,7 +66,7 @@ export default function DetailScreen({ route, navigation }) {
                                 title: newTitle,
                                 content: newContent,
                             };
-                            handleInsert(id, note);
+                            handleInsert(note);
                         }}
                     >
                         <Text style={styles.saveButtonText}>Lưu ghi chú</Text>

@@ -9,7 +9,6 @@ import DetailScreen from './Screens/DetailScreen';
 import Toast from 'react-native-toast-message';
 import EditScreen from './Screens/EditScreen';
 
-
 const Stack = createNativeStackNavigator();
 export default function App() {
   return (
@@ -25,3 +24,4 @@ export default function App() {
     </Provider>
   );
 };
+//test commit
